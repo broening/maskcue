@@ -2,6 +2,12 @@
 
 **English** | [Deutsch](CHANGELOG.de.md)
 
+## 0.1.6 – 2026-12-11
+
+- **AI voices:** A voice from our packages that is no longer offered is now
+  always called “Stimme W1”, in any folder. Your own models keep their own
+  name.
+
 ## 0.1.5 – 2026-11-13
 
 - Safer import of **settings backups**: sounds from a backup without sound

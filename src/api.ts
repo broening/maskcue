@@ -280,7 +280,7 @@ function ersatz(): Api {
     if (lernen) tastenHoerer.forEach((f) => f(k.key.length === 1 ? k.key.toUpperCase() : k.key));
   });
   return {
-    start: async () => ({ einstellungen: structuredClone(e), geraete: await beispielGeraete(), version: "0.1.5 (Vorschau)", bilder_ordner: "" }),
+    start: async () => ({ einstellungen: structuredClone(e), geraete: await beispielGeraete(), version: "0.1.6 (Vorschau)", bilder_ordner: "" }),
     geraete: () => beispielGeraete(),
     einstellungenSetzen: async (neu) => void (e = structuredClone(neu)),
     soundsWaehlen: async () => structuredClone(e),

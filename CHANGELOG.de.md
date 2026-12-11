@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) | **Deutsch**
 
+## 0.1.6 – 11.12.2026
+
+- **KI-Stimmen:** Eine früher angebotene Stimme aus unseren Paketen heißt
+  jetzt immer „Stimme W1“, egal in welchem Ordner sie liegt. Eigene Modelle
+  behalten ihren eigenen Namen.
+
 ## 0.1.5 – 13.11.2026
 
 - Sicherer Import von **Sicherungen**: Sounds aus einer Sicherung ohne
