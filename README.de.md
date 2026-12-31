@@ -5,7 +5,7 @@
 Kostenloser Voice-Changer und Soundboard für Windows. Gemacht für Streamer und
 Rollenspieler, zum Beispiel auf FiveM und RedM.
 
-**[⬇ MaskCue herunterladen](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.5 · [maskcue.com](https://maskcue.com) · [Discord](https://discord.gg/yhBvJD6Wa)
+**[⬇ MaskCue herunterladen](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.5 · [maskcue.com](https://maskcue.com) · [Discord](https://discord.gg/N4bmwmGD8M)
 
 > Version 0.1.5 ist eine frühe Testversion. Es kann noch Fehler geben.
 > Fehler meldest du im Discord oder unter [Issues](https://github.com/broening/maskcue/issues).
