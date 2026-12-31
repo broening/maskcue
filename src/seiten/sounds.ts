@@ -426,6 +426,31 @@ export function soundsSeite(): HTMLElement {
   });
   zeichnen();
 
+  // Mitgelieferte RP-Sounds: nur anbieten, solange welche fehlen.
+  const rpKnopf = knopf({
+    text: t("snd.rpHolen"),
+    symbol: "importieren",
+    art: "tonal",
+    gross: true,
+    titel: t("snd.rpTitel"),
+    beiKlick: async () => {
+      rpKnopf.disabled = true;
+      try {
+        const vorher = new Set(z.e.sounds.map((s) => s.name));
+        ersetzen(await api.rpSoundsHolen());
+        rpKnopf.hidden = true;
+        waehlen(z.e.sounds.find((s) => !vorher.has(s.name))?.kategorie ?? "");
+        melden(t("snd.rpFertig"));
+      } catch (f) {
+        melden(String(f));
+      } finally {
+        rpKnopf.disabled = false;
+      }
+    },
+  });
+  rpKnopf.hidden = true;
+  void api.rpSoundsFehlen().then((n) => (rpKnopf.hidden = n === 0)).catch(() => {});
+
   return h(
     "div",
     { class: "seite" },
@@ -433,7 +458,7 @@ export function soundsSeite(): HTMLElement {
       "div",
       { class: "seiten-kopf" },
       h("h1", { class: "titel-xl", text: t("snd.titel") }),
-      knopf({
+      h("div", { class: "kopf-knoepfe" }, rpKnopf, knopf({
         text: t("snd.hinzufuegen"),
         symbol: "plus",
         art: "gefuellt",
@@ -450,7 +475,7 @@ export function soundsSeite(): HTMLElement {
           }
           zeichnen();
         },
-      }),
+      })),
     ),
     h("p", { class: "hinweis text-m" }, symbol("info", true), t("snd.ptt")),
     h(

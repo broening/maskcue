@@ -88,6 +88,9 @@ const de = {
 
   "snd.titel": "Sounds",
   "snd.hinzufuegen": "Sounds hinzufügen",
+  "snd.rpHolen": "RP-Sounds dazuholen",
+  "snd.rpTitel": "Polizeisirene, Türklingel, Hupe und mehr. Deine eigenen Sounds bleiben, wie sie sind.",
+  "snd.rpFertig": "Die RP-Sounds sind da, im Reiter „Sound-Effects“.",
   "snd.leer": "Noch keine Sounds. Füge MP3, WAV, OGG oder FLAC hinzu.",
   "snd.ducking": "Musik leiser beim Sprechen",
   "snd.lautstaerke": "Lautstärke",
@@ -444,6 +447,9 @@ const en: Record<Schluessel, string> = {
 
   "snd.titel": "Sounds",
   "snd.hinzufuegen": "Add sounds",
+  "snd.rpHolen": "Get RP sounds",
+  "snd.rpTitel": "Police siren, doorbell, car horn and more. Your own sounds stay as they are.",
+  "snd.rpFertig": "The RP sounds are here, in the tab “Sound-Effects”.",
   "snd.leer": "No sounds yet. Add MP3, WAV, OGG or FLAC files.",
   "snd.ducking": "Music quieter while speaking",
   "snd.lautstaerke": "Volume",

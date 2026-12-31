@@ -215,6 +215,11 @@ p {
   gap: var(--abstand-4);
   flex-wrap: wrap;
 }
+.kopf-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-3);
+}
 .seiten-kopf p {
   margin-top: var(--abstand-2);
   max-width: 60ch;

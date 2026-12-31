@@ -5,9 +5,9 @@
 Kostenloser Voice-Changer und Soundboard für Windows. Gemacht für Streamer und
 Rollenspieler, zum Beispiel auf FiveM und RedM.
 
-**[⬇ MaskCue herunterladen](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.5 · [maskcue.com](https://maskcue.com) · [Discord](https://discord.gg/xwGGvBaaNs)
+**[⬇ MaskCue herunterladen](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.7 · [maskcue.com](https://maskcue.com) · [Discord](https://discord.gg/xwGGvBaaNs)
 
-> Version 0.1.5 ist eine frühe Testversion. Es kann noch Fehler geben.
+> Version 0.1.7 ist eine frühe Testversion. Es kann noch Fehler geben.
 > Fehler meldest du im Discord oder unter [Issues](https://github.com/broening/maskcue/issues).
 
 ## Was MaskCue kann
@@ -19,7 +19,7 @@ Rollenspieler, zum Beispiel auf FiveM und RedM.
 - **Umgebungen:** Raum oder Effekt um die Stimme, zum Beispiel großes
   Gebäude, Höhle, Funkgerät, Roboter, Maske, Raumhelm oder Megafon.
 - **Soundboard:** Eigene Sounds und Musik mit Hotkeys. Musik wird leiser,
-  wenn du sprichst. 10 Sound-Effekte sind schon dabei.
+  wenn du sprichst. 11 Sound-Effekte für Rollenspiel sind schon dabei.
 - **Spiel-Profile:** Eigene Hotkeys je Spiel. FiveM und RedM sind schon
   angelegt. MaskCue erkennt das Spiel selbst.
 - **Saubere Stimme:** Rauschunterdrückung, Gate, Kompressor und EQ für dein
@@ -45,7 +45,7 @@ Rollenspieler, zum Beispiel auf FiveM und RedM.
 
 ## Installieren
 
-1. Lade `MaskCue_0.1.5_x64-setup.exe` von der
+1. Lade `MaskCue_0.1.7_x64-setup.exe` von der
    [Download-Seite](https://github.com/broening/maskcue/releases/latest).
 2. Starte die Datei.
 3. Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“.
@@ -57,7 +57,7 @@ Rollenspieler, zum Beispiel auf FiveM und RedM.
 Download-Seite. In PowerShell:
 
 ```text
-Get-FileHash .\MaskCue_0.1.5_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\MaskCue_0.1.7_x64-setup.exe -Algorithm SHA256
 ```
 
 ## KI-Stimme
@@ -85,9 +85,9 @@ Trainiert mit Project Beatrice, Beatrice 2 (MIT), Vortraining auf LibriTTS-R
 
 ## Sound-Effekte
 
-Die 10 mitgelieferten Sounds sind von Wikimedia Commons. Sie sind CC0 oder
-gemeinfrei: Applaus, Jubel, Lachen, Staunen, Trommelwirbel, Gong, Falsch,
-Klopfen, Kasse und Explosion. Urheber und Quellen stehen in der Datei
+Die 11 mitgelieferten Sounds sind von freesound.org. Sie sind alle CC0:
+Polizeisirene, Handy vibriert, Türklingel, Klopfen, Durchladen, Herzmonitor,
+Hupe, Kamera, Hund, Pferd und Dampfpfeife. Urheber und Quellen stehen in der Datei
 `sounds\HERKUNFT.txt` im Installationsordner.
 
 ## Datenschutz

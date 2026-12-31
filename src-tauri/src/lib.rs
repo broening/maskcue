@@ -296,6 +296,33 @@ async fn sounds_waehlen(app: AppHandle, z: State<'_, AppZustand>) -> Result<Eins
     Ok(e)
 }
 
+/// Hierhin kommen die mitgelieferten Sounds. Nicht `sounds/start`: Dort liegen
+/// bei Installationen bis 0.1.6 die alten Start-Sounds, auch eine `klopfen.ogg`.
+fn rp_sounds_ziel() -> std::path::PathBuf {
+    einstellungen::ordner().join("sounds").join("rollenspiel")
+}
+
+fn rp_sounds_quelle(app: &AppHandle) -> Result<std::path::PathBuf, String> {
+    Ok(app.path().resource_dir().map_err(|f| f.to_string())?.join("sounds"))
+}
+
+/// Wie viele der mitgelieferten RP-Sounds im Soundboard fehlen.
+#[tauri::command]
+async fn rp_sounds_fehlen(app: AppHandle, z: State<'_, AppZustand>) -> Result<usize, String> {
+    let e = z.e.lock().map_err(|f| f.to_string())?.clone();
+    Ok(e.rp_sounds_fehlen(&rp_sounds_quelle(&app)?))
+}
+
+/// Fehlende RP-Sounds ins Soundboard holen. Gibt die neuen Einstellungen zurück.
+#[tauri::command]
+async fn rp_sounds_holen(app: AppHandle, z: State<'_, AppZustand>) -> Result<Einstellungen, String> {
+    let mut e = z.e.lock().map_err(|f| f.to_string())?.clone();
+    if e.rp_sounds_dazu(&rp_sounds_quelle(&app)?, &rp_sounds_ziel())? > 0 {
+        uebernehmen(&app, &z, e.clone());
+    }
+    Ok(e)
+}
+
 /// Eigenes Bild für eine Figur wählen. Gibt "datei:<name>" zurück, oder
 /// `None`, wenn nichts gewählt wurde.
 #[tauri::command]
@@ -691,7 +718,7 @@ pub fn run() {
                 if audio::denoise::ist_modell_ordner(&ordner) {
                     audio::denoise::modell_ordner_setzen(ordner);
                 }
-                if let Err(f) = einstellungen::neu_einrichten(&einstellungen::datei(), &r.join("sounds"), &einstellungen::ordner().join("sounds").join("start")) {
+                if let Err(f) = einstellungen::neu_einrichten(&einstellungen::datei(), &r.join("sounds"), &rp_sounds_ziel()) {
                     eprintln!("Start-Sounds einrichten ging nicht: {f}");
                 }
             }
@@ -778,6 +805,8 @@ pub fn run() {
             geraete,
             einstellungen_setzen,
             sounds_waehlen,
+            rp_sounds_fehlen,
+            rp_sounds_holen,
             sound_umbenennen,
             bild_hochladen,
             figur_exportieren,

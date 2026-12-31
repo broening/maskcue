@@ -13,7 +13,7 @@ import { letzteMeldungen, melden } from "./ui/bausteine";
 import { z } from "./zustand";
 
 /** Einladung zum MaskCue-Discord. Leer: Der Knopf kopiert nur den Bericht. */
-export const DISCORD_LINK = "https://discord.gg/yhBvJD6Wa";
+export const DISCORD_LINK = "https://discord.gg/xwGGvBaaNs";
 
 /** Windows-Version aus der Browser-Kennung (z. B. „Windows NT 10.0; Win64; x64“). */
 function system(): string {

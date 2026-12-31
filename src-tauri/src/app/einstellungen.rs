@@ -404,20 +404,21 @@ pub fn bilder_ordner() -> PathBuf {
     ordner().join("bilder")
 }
 
-/// Start-Sounds einer neuen Installation (Dan, 01.11.2026): Datei, Name.
+/// Start-Sounds einer neuen Installation, für Rollenspiel (Dan, 31.12.2026): Datei, Name.
 /// Liegen im Installer unter `sounds/`, Herkunft und Lizenz in
 /// `src-tauri/sounds/HERKUNFT.txt`.
 const START_SOUNDS: &[(&str, &str)] = &[
-    ("applaus.ogg", "Applaus"),
-    ("jubel.ogg", "Jubel"),
-    ("lachen.ogg", "Lachen"),
-    ("staunen.ogg", "Staunen"),
-    ("trommelwirbel.ogg", "Trommelwirbel"),
-    ("gong.ogg", "Gong"),
-    ("buzzer.ogg", "Falsch"),
+    ("polizeisirene.ogg", "Polizeisirene"),
+    ("handy.ogg", "Handy vibriert"),
+    ("tuerklingel.ogg", "Türklingel"),
     ("klopfen.ogg", "Klopfen"),
-    ("kasse.ogg", "Kasse"),
-    ("explosion.ogg", "Explosion"),
+    ("durchladen.ogg", "Durchladen"),
+    ("herzmonitor.ogg", "Herzmonitor"),
+    ("hupe.ogg", "Hupe"),
+    ("kamera.ogg", "Kamera"),
+    ("hund.ogg", "Hund"),
+    ("pferd.ogg", "Pferd"),
+    ("dampfpfeife.ogg", "Dampfpfeife"),
 ];
 const START_KATEGORIE: &str = "Sound-Effects";
 
@@ -429,19 +430,7 @@ pub fn neu_einrichten(pfad: &Path, ressourcen: &Path, sounds_ziel: &Path) -> Res
         return Ok(false);
     }
     let mut e = Einstellungen::default();
-    for &(datei, name) in START_SOUNDS {
-        let quelle = ressourcen.join(datei);
-        if !quelle.is_file() {
-            continue;
-        }
-        std::fs::create_dir_all(sounds_ziel).map_err(|f| format!("{}: {f}", sounds_ziel.display()))?;
-        let ziel = sounds_ziel.join(datei);
-        std::fs::copy(&quelle, &ziel).map_err(|f| format!("{}: {f}", quelle.display()))?;
-        e.sounds.push(Sound { name: name.into(), datei: ziel, kategorie: START_KATEGORIE.into(), ..Default::default() });
-    }
-    if !e.sounds.is_empty() {
-        e.sound_kategorien = vec![START_KATEGORIE.into()];
-    }
+    e.rp_sounds_dazu(ressourcen, sounds_ziel)?;
     if let Some(o) = pfad.parent() {
         std::fs::create_dir_all(o).map_err(|f| format!("{}: {f}", o.display()))?;
     }
@@ -613,6 +602,48 @@ impl Einstellungen {
             }
         }
         self.sound_kategorien = kategorien;
+    }
+
+    /// Start-Sounds, die in diesem Soundboard fehlen: Datei und Name. Verglichen
+    /// wird der Inhalt, darum zählt auch ein umbenannter Sound oder einer aus
+    /// einer Sicherung als vorhanden.
+    fn rp_sounds_offen(&self, ressourcen: &Path) -> Vec<(&'static str, &'static str)> {
+        let da = |quelle: &Path| {
+            let Ok(inhalt) = std::fs::read(quelle) else { return true }; // nicht im Installer: nichts zu holen
+            self.sounds.iter().any(|s| {
+                // Erst die Größe: eigene Sounds können groß sein.
+                std::fs::metadata(&s.datei).is_ok_and(|m| m.len() == inhalt.len() as u64) && std::fs::read(&s.datei).is_ok_and(|b| b == inhalt)
+            })
+        };
+        START_SOUNDS.iter().copied().filter(|(datei, _)| !da(&ressourcen.join(datei))).collect()
+    }
+
+    /// Wie viele Start-Sounds fehlen (0 = der Knopf „RP-Sounds dazuholen“ ist weg).
+    pub fn rp_sounds_fehlen(&self, ressourcen: &Path) -> usize {
+        self.rp_sounds_offen(ressourcen).len()
+    }
+
+    /// Fehlende Start-Sounds nach `sounds_ziel` kopieren und eintragen. Eigene
+    /// Sounds bleiben, wie sie sind. Gibt zurück, wie viele dazukamen.
+    pub fn rp_sounds_dazu(&mut self, ressourcen: &Path, sounds_ziel: &Path) -> Result<usize, String> {
+        let offen = self.rp_sounds_offen(ressourcen);
+        if offen.is_empty() {
+            return Ok(0);
+        }
+        std::fs::create_dir_all(sounds_ziel).map_err(|f| format!("{}: {f}", sounds_ziel.display()))?;
+        // Erst alle kopieren, dann eintragen: Bei einem Fehler bleibt das Soundboard, wie es war.
+        let mut neu = Vec::new();
+        for &(datei, name) in &offen {
+            let (quelle, ziel) = (ressourcen.join(datei), sounds_ziel.join(datei));
+            std::fs::copy(&quelle, &ziel).map_err(|f| format!("{}: {f}", quelle.display()))?;
+            // Eingetragen, aber die Datei war weg oder kaputt: Jetzt ist sie wieder da.
+            if !self.sounds.iter().any(|s| s.datei == ziel) {
+                neu.push(Sound { name: name.into(), datei: ziel, kategorie: START_KATEGORIE.into(), ..Default::default() });
+            }
+        }
+        self.sounds.extend(neu);
+        self.aufraeumen();
+        Ok(offen.len())
     }
 
     /// Fügt Sound-Dateien hinzu. Name = Dateiname ohne Endung. Gibt die neuen Namen zurück.
@@ -846,8 +877,9 @@ mod tests {
         assert!(neu_einrichten(&pfad, &res, &t.join("appdata").join("sounds")).unwrap());
         let (e, f) = Einstellungen::laden(&pfad);
         assert!(f.is_none());
-        // Alle 10 Start-Sounds kopiert, in „Sound-Effects“, Datei da.
-        assert_eq!(e.sounds.len(), 10);
+        // Alle Start-Sounds kopiert, in „Sound-Effects“, Datei da.
+        assert_eq!(e.sounds.len(), START_SOUNDS.len());
+        assert_eq!(e.sounds.len(), 11);
         assert_eq!(e.sound_kategorien, ["Sound-Effects"]);
         assert!(e.sounds.iter().all(|s| s.kategorie == "Sound-Effects" && s.datei.is_file()));
         let namen: Vec<_> = e.figuren.iter().map(|f| f.name.as_str()).collect();
@@ -858,6 +890,46 @@ mod tests {
         std::fs::write(&pfad, "{}").unwrap();
         assert!(!neu_einrichten(&pfad, &t.join("res"), &t.join("appdata").join("sounds")).unwrap());
         assert_eq!(std::fs::read_to_string(&pfad).unwrap(), "{}");
+        std::fs::remove_dir_all(&t).unwrap();
+    }
+
+    #[test]
+    fn rp_sounds_dazuholen() {
+        let t = std::env::temp_dir().join(format!("maskcue_rp_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&t);
+        let res = Path::new(env!("CARGO_MANIFEST_DIR")).join("sounds");
+        let ziel = t.join("sounds").join("rollenspiel");
+        std::fs::create_dir_all(&t).unwrap();
+        // Wer MaskCue schon hat: eigener Sound, altes „Klopfen“, eigene Kategorie, ein Hotkey.
+        let (eigen, altes_klopfen) = (t.join("wind.wav"), t.join("klopfen.ogg"));
+        std::fs::write(&eigen, b"wind").unwrap();
+        std::fs::write(&altes_klopfen, b"altes klopfen").unwrap();
+        let mut e = Einstellungen { sound_kategorien: vec!["Musik".into()], ..Default::default() };
+        e.sounds.push(Sound { name: "Wind".into(), datei: eigen, kategorie: "Musik".into(), lautstaerke: 0.4, ..Default::default() });
+        e.sounds.push(Sound { name: "Klopfen".into(), datei: altes_klopfen.clone(), ..Default::default() });
+        e.hotkeys.profile[0].belegungen.push(Belegung { taste: "Num7".parse().unwrap(), aktion: Aktion::Sound("Klopfen".into()) });
+        let (vorher, hotkeys) = (e.sounds.clone(), e.hotkeys.clone());
+
+        assert_eq!(e.rp_sounds_fehlen(&res), 11);
+        assert_eq!(e.rp_sounds_dazu(&res, &ziel).unwrap(), 11);
+        // Alles Eigene ist unverändert, die neuen stehen dahinter in „Sound-Effects“.
+        assert_eq!(e.sounds[..2], vorher[..]);
+        assert_eq!(e.hotkeys, hotkeys);
+        assert_eq!(std::fs::read(&altes_klopfen).unwrap(), b"altes klopfen");
+        assert_eq!(e.sound_kategorien, ["Musik", "Sound-Effects"]);
+        assert_eq!(e.sounds.len(), 13);
+        assert!(e.sounds[2..].iter().all(|s| s.kategorie == "Sound-Effects" && s.datei.starts_with(&ziel) && s.datei.is_file()));
+        assert!(e.sounds[2..].iter().any(|s| s.name == "Klopfen (2)"));
+
+        // Noch einmal: nichts doppelt, auch nicht nach dem Umbenennen.
+        e.sound_umbenennen("Pferd", "Mein Gaul").unwrap();
+        assert_eq!(e.rp_sounds_fehlen(&res), 0);
+        assert_eq!(e.rp_sounds_dazu(&res, &ziel).unwrap(), 0);
+        assert_eq!(e.sounds.len(), 13);
+        // Einer gelöscht: nur der kommt wieder.
+        e.sounds.retain(|s| s.name != "Hund");
+        assert_eq!(e.rp_sounds_dazu(&res, &ziel).unwrap(), 1);
+        assert_eq!(e.sounds.last().unwrap().name, "Hund");
         std::fs::remove_dir_all(&t).unwrap();
     }
 

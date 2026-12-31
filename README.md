@@ -5,9 +5,9 @@
 Free voice changer and soundboard for Windows. Made for streamers and role
 players, for example on FiveM and RedM.
 
-**[⬇ Download MaskCue](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.5 · [maskcue.com](https://maskcue.com/en/) · [Discord](https://discord.gg/xwGGvBaaNs)
+**[⬇ Download MaskCue](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.7 · [maskcue.com](https://maskcue.com/en/) · [Discord](https://discord.gg/xwGGvBaaNs)
 
-> Version 0.1.5 is an early test version. There may still be bugs.
+> Version 0.1.7 is an early test version. There may still be bugs.
 > Report them on Discord or under [Issues](https://github.com/broening/maskcue/issues).
 
 ## What MaskCue does
@@ -19,7 +19,7 @@ players, for example on FiveM and RedM.
 - **Spaces:** A room or effect around your voice, for example large building,
   cave, radio, robot, mask, space helmet or megaphone.
 - **Soundboard:** Your own sounds and music on hotkeys. Music gets quieter
-  when you speak. 10 sound effects are included.
+  when you speak. 11 sound effects for role play are included.
 - **Game profiles:** Separate hotkeys for each game. FiveM and RedM are
   already set up. MaskCue detects the game by itself.
 - **Clean voice:** Noise suppression, gate, compressor and EQ for your
@@ -45,7 +45,7 @@ players, for example on FiveM and RedM.
 
 ## Install
 
-1. Download `MaskCue_0.1.5_x64-setup.exe` from the
+1. Download `MaskCue_0.1.7_x64-setup.exe` from the
    [download page](https://github.com/broening/maskcue/releases/latest).
 2. Run the file.
 3. Windows may show “Windows protected your PC”. This happens because the
@@ -56,7 +56,7 @@ players, for example on FiveM and RedM.
 page. In PowerShell:
 
 ```text
-Get-FileHash .\MaskCue_0.1.5_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\MaskCue_0.1.7_x64-setup.exe -Algorithm SHA256
 ```
 
 ## AI voice
@@ -83,9 +83,9 @@ Trained with Project Beatrice, Beatrice 2 (MIT), pretrained on LibriTTS-R
 
 ## Sound effects
 
-The 10 included sounds are from Wikimedia Commons. They are CC0 or public
-domain: applause, cheering, laughter, wow, drum roll, gong, wrong, knocking,
-cash register and explosion. Authors and sources are listed in
+The 11 included sounds are from freesound.org. They are all CC0: police siren,
+phone vibrating, doorbell, knocking, gun cocking, heart monitor, car horn,
+camera, dog, horse and steam whistle. Authors and sources are listed in
 `sounds\HERKUNFT.txt` in the installation folder.
 
 ## Privacy

@@ -3,18 +3,22 @@ Start-Sounds (Kategorie „Sound-Effects“)
 Kommen mit dem Installer. Bei einer neuen Installation kopiert die App sie
 nach %APPDATA%\GlottiX\sounds\start und trägt sie ein.
 
-Alle Dateien sind von Wikimedia Commons, geladen am 01.11.2026, unverändert.
-Lizenz: CC0 1.0 oder gemeinfrei (Public Domain). Keine Namensnennung nötig,
-Weitergabe erlaubt.
+Alle Dateien sind von freesound.org, geladen am 31.12.2026. Die Lizenz stand auf
+der Seite jedes Sounds: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+Keine Namensnennung nötig, Weitergabe erlaubt.
+Geändert: Stille abgeschnitten, höchstens 5 Sekunden, mono, gleiche Lautstärke.
 
-Datei               Name           Lizenz       Urheber              Quelle
-applaus.ogg         Applaus        gemeinfrei   thore                https://commons.wikimedia.org/wiki/File:Applause_ii.ogg
-jubel.ogg           Jubel          gemeinfrei   starlite             https://commons.wikimedia.org/wiki/File:Hurray.ogg
-lachen.ogg          Lachen         CC0 1.0      JohnsonBrandEditing  https://commons.wikimedia.org/wiki/File:Cartoon_Laugh.ogg
-staunen.ogg         Staunen        gemeinfrei   starlite             https://commons.wikimedia.org/wiki/File:Ohhh_ahhh.ogg
-trommelwirbel.ogg   Trommelwirbel  CC0 1.0      Iwan Sounds and DIY  https://commons.wikimedia.org/wiki/File:Drum_Roll_Intro.ogg
-gong.ogg            Gong           CC0 1.0      pdsounds.org         https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant_(short).ogg
-buzzer.ogg          Falsch         gemeinfrei   BlastOButter42       https://commons.wikimedia.org/wiki/File:Buzzer.ogg
-klopfen.ogg         Klopfen        gemeinfrei   stephan              https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg
-kasse.ogg           Kasse          gemeinfrei   unbekannt            https://commons.wikimedia.org/wiki/File:Cash_register.ogg
-explosion.ogg       Explosion      gemeinfrei   tcpp                 https://commons.wikimedia.org/wiki/File:Explosion_10.ogg
+Datei               Name             Lizenz    Urheber              Quelle
+polizeisirene.ogg   Polizeisirene    CC0 1.0   guitarguy1985        https://freesound.org/people/guitarguy1985/sounds/70938/
+handy.ogg           Handy vibriert   CC0 1.0   Housed1J             https://freesound.org/people/Housed1J/sounds/175416/
+tuerklingel.ogg     Türklingel       CC0 1.0   hanneswannerberger   https://freesound.org/people/hanneswannerberger/sounds/275629/
+klopfen.ogg         Klopfen          CC0 1.0   SubwaySandwitch420   https://freesound.org/people/SubwaySandwitch420/sounds/540770/
+durchladen.ogg      Durchladen       CC0 1.0   nioczkus             https://freesound.org/people/nioczkus/sounds/396331/
+herzmonitor.ogg     Herzmonitor      CC0 1.0   gustavo.hanke        https://freesound.org/people/gustavo.hanke/sounds/517508/
+hupe.ogg            Hupe             CC0 1.0   DeVern               https://freesound.org/people/DeVern/sounds/349922/
+kamera.ogg          Kamera           CC0 1.0   montclairguy         https://freesound.org/people/montclairguy/sounds/353044/
+hund.ogg            Hund             CC0 1.0   ivolipa              https://freesound.org/people/ivolipa/sounds/332176/
+pferd.ogg           Pferd            CC0 1.0   shadoWisp            https://freesound.org/people/shadoWisp/sounds/269571/
+dampfpfeife.ogg     Dampfpfeife      CC0 1.0   Bidone               https://freesound.org/people/Bidone/sounds/71778/
+
+pferd.ogg ist aus einem anderen CC0-Sound gekürzt: https://freesound.org/people/foxen10/sounds/149024/

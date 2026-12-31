@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) | **Deutsch**
 
+## 0.1.7 – 31.12.2026
+
+- **Soundboard:** Neue Installationen bekommen 11 Sounds für Rollenspiel:
+  Polizeisirene, Handy vibriert, Türklingel, Klopfen, Durchladen, Herzmonitor,
+  Hupe, Kamera, Hund, Pferd und Dampfpfeife. Sie ersetzen die 10 alten.
+- Wenn du MaskCue schon benutzt: Klick auf der Seite Sounds auf
+  **RP-Sounds dazuholen**. Deine eigenen Sounds bleiben, wie sie sind.
+- Neuer Einladungs-Link zu unserem Discord.
+
 ## 0.1.6 – 11.12.2026
 
 - **KI-Stimmen:** Eine früher angebotene Stimme aus unseren Paketen heißt

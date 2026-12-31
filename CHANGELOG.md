@@ -2,6 +2,15 @@
 
 **English** | [Deutsch](CHANGELOG.de.md)
 
+## 0.1.7 – 2026-12-31
+
+- **Soundboard:** New installations get 11 sounds for role play: police siren,
+  phone vibrating, doorbell, knocking, gun cocking, heart monitor, car horn,
+  camera, dog, horse and steam whistle. They replace the 10 old ones.
+- If you already use MaskCue: click **Get RP sounds** on the Sounds page. Your
+  own sounds stay as they are.
+- New invite link to our Discord.
+
 ## 0.1.6 – 2026-12-11
 
 - **AI voices:** A voice from our packages that is no longer offered is now

@@ -19,6 +19,10 @@ export interface Api {
   geraete(): Promise<Geraete>;
   einstellungenSetzen(e: Einstellungen): Promise<void>;
   soundsWaehlen(): Promise<Einstellungen>;
+  /** Wie viele der mitgelieferten RP-Sounds im Soundboard fehlen. */
+  rpSoundsFehlen(): Promise<number>;
+  /** Fehlende RP-Sounds ins Soundboard holen. */
+  rpSoundsHolen(): Promise<Einstellungen>;
   soundUmbenennen(alt: string, neu: string): Promise<Einstellungen>;
   bildHochladen(): Promise<string | null>;
   figurExportieren(name: string, sounds: string[]): Promise<string | null>;
@@ -97,6 +101,8 @@ const echt: Api = {
   geraete: () => invoke("geraete"),
   einstellungenSetzen: (e) => invoke("einstellungen_setzen", { e }),
   soundsWaehlen: () => invoke("sounds_waehlen"),
+  rpSoundsFehlen: () => invoke("rp_sounds_fehlen"),
+  rpSoundsHolen: () => invoke("rp_sounds_holen"),
   soundUmbenennen: (alt, neu) => invoke("sound_umbenennen", { alt, neu }),
   bildHochladen: () => invoke("bild_hochladen"),
   figurExportieren: (name, sounds) => invoke("figur_exportieren", { name, sounds }),
@@ -148,6 +154,9 @@ const echt: Api = {
 };
 
 // ---- Ersatz für die Vorschau im Browser ----
+
+/** Namen der mitgelieferten Sounds für die Vorschau (echte Liste: START_SOUNDS in einstellungen.rs). */
+const RP_VORSCHAU = ["Polizeisirene", "Handy vibriert", "Türklingel", "Klopfen", "Durchladen", "Herzmonitor", "Hupe", "Kamera", "Hund", "Pferd", "Dampfpfeife"];
 
 function beispiel(): Einstellungen {
   const sounds = ["Wind", "Kirchenglocken", "Geister rufen", "Engel Segen", "Erdbebeben", "Feuersiegel", "Knochen brechen", "Mönchgesang", "Zombie isst", "Grim Hollow – New World"];
@@ -280,10 +289,19 @@ function ersatz(): Api {
     if (lernen) tastenHoerer.forEach((f) => f(k.key.length === 1 ? k.key.toUpperCase() : k.key));
   });
   return {
-    start: async () => ({ einstellungen: structuredClone(e), geraete: await beispielGeraete(), version: "0.1.6 (Vorschau)", bilder_ordner: "" }),
+    start: async () => ({ einstellungen: structuredClone(e), geraete: await beispielGeraete(), version: "0.1.7 (Vorschau)", bilder_ordner: "" }),
     geraete: () => beispielGeraete(),
     einstellungenSetzen: async (neu) => void (e = structuredClone(neu)),
     soundsWaehlen: async () => structuredClone(e),
+    rpSoundsFehlen: async () => RP_VORSCHAU.filter((n) => !e.sounds.some((s) => s.name === n)).length,
+    rpSoundsHolen: async () => {
+      for (const name of RP_VORSCHAU) {
+        if (e.sounds.some((s) => s.name === name)) continue;
+        e.sounds.push({ name, datei: `C:/Users/Nutzer/AppData/Roaming/MaskCue/sounds/rollenspiel/${name}.ogg`, lautstaerke: 1, schleife: false, musik: false, nochmal: "stopp", spiel: true, chat: false, kategorie: "Sound-Effects" });
+      }
+      if (!(e.sound_kategorien ??= []).includes("Sound-Effects")) e.sound_kategorien.push("Sound-Effects");
+      return structuredClone(e);
+    },
     soundUmbenennen: async (alt, neu) => {
       const s = e.sounds.find((x) => x.name === alt);
       if (s) s.name = neu;
