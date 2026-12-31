@@ -5,7 +5,7 @@
 Free voice changer and soundboard for Windows. Made for streamers and role
 players, for example on FiveM and RedM.
 
-**[⬇ Download MaskCue](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.5 · [maskcue.com](https://maskcue.com/en/) · [Discord](https://discord.gg/N4bmwmGD8M)
+**[⬇ Download MaskCue](https://github.com/broening/maskcue/releases/latest)** · Version 0.1.5 · [maskcue.com](https://maskcue.com/en/) · [Discord](https://discord.gg/xwGGvBaaNs)
 
 > Version 0.1.5 is an early test version. There may still be bugs.
 > Report them on Discord or under [Issues](https://github.com/broening/maskcue/issues).
